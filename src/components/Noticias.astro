@@ -31,19 +31,17 @@ const fechaLarga = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'lo
   <ol>
     {
       recientes.map((noticia) => (
-        <li class:list={{ 'solo-texto': !noticia.foto }}>
+        <li>
           <article>
-            {noticia.foto && (
-              <div class="foto">
-                <Picture
-                  src={foto(`noticias/${noticia.foto}`)}
-                  widths={[400, 686]}
-                  sizes="(max-width: 860px) 78vw, 26vw"
-                  formats={['avif', 'webp']}
-                  alt={noticia.alt ?? ''}
-                />
-              </div>
-            )}
+            <div class="foto">
+              <Picture
+                src={foto(`noticias/${noticia.foto}`)}
+                widths={[400, 686]}
+                sizes="(max-width: 860px) 78vw, 26vw"
+                formats={['avif', 'webp']}
+                alt={noticia.alt}
+              />
+            </div>
             <time datetime={noticia.fecha}>{fechaLarga.format(new Date(noticia.fecha))}</time>
             <h3>{noticia.titulo}</h3>
             <p>{noticia.texto}</p>
@@ -121,9 +119,9 @@ const fechaLarga = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'lo
 
   ol {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 0.9fr 1fr;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
     gap: clamp(1.2rem, 2.6vw, 2.8rem);
-    align-items: end;
+    align-items: start;
     padding: clamp(2.5rem, 7vh, 5rem) var(--margen) 0;
   }
 
@@ -135,7 +133,7 @@ const fechaLarga = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'lo
   .foto {
     overflow: hidden;
     margin-bottom: 1.4rem;
-    aspect-ratio: 4 / 5.4;
+    height: clamp(22rem, 56vh, 34rem);
   }
 
   .foto :global(img) {
@@ -156,37 +154,13 @@ const fechaLarga = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'lo
 
   h3 {
     margin-top: 0.3rem;
-    font-size: clamp(2rem, 2.9vw, 3.1rem);
+    font-size: clamp(1.7rem, 2.2vw, 2.4rem);
   }
 
   article p {
     margin: 0.7rem 0 0.9rem;
     font-size: 1.05rem;
     line-height: 1.5;
-  }
-
-  .solo-texto {
-    align-self: stretch;
-  }
-
-  /* Sin foto, la noticia se vuelve un aviso como los que hay pegados en la sala. */
-  .solo-texto article {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    height: 100%;
-    padding: 1.4rem;
-    background: var(--amarillo);
-    color: #000;
-  }
-
-  .solo-texto time {
-    color: inherit;
-  }
-
-  .solo-texto h3 {
-    font-size: clamp(2.4rem, 3.8vw, 4rem);
-    line-height: 0.88;
   }
 
   @media (max-width: 1100px) {

@@ -26,5 +26,6 @@ export default defineConfig({
     },
   ],
   // Ningún script queda escrito dentro del HTML: la política de vercel.json solo permite archivos propios.
-  vite: { build: { assetsInlineLimit: 0 } },
+  // cssMinify: el compactador mezcla `animation-timeline` con `animation` y deja quietas las animaciones del scroll.
+  vite: { build: { assetsInlineLimit: 0, cssMinify: false } },
 });

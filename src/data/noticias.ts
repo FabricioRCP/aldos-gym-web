@@ -8,8 +8,8 @@ export interface Noticia {
   texto: string;
   /** Versión corta para el letrero LED. */
   letrero: string;
-  foto?: string;
-  alt?: string;
+  foto: string;
+  alt: string;
   /** Publicación original. */
   enlace: string;
 }
@@ -40,6 +40,8 @@ export const NOTICIAS: Noticia[] = [
     texto:
       'Conserva la calma, baja el peso y ve a una de las zonas seguras. La salida lleva directo al estacionamiento de la entrada.',
     letrero: 'Zonas seguras y salida marcadas en caso de sismo',
+    foto: 'zonas-seguras',
+    alt: "Entrada de Aldo's Gym de noche, vista desde el estacionamiento",
     enlace: 'https://www.facebook.com/reel/1856471812198490',
   },
   {

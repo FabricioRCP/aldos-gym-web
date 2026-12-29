@@ -11,6 +11,8 @@ export interface Hito {
   clip?: string;
   alt?: string;
   pie?: string;
+  /** Punto de la foto que nunca se recorta, como object-position. */
+  encuadre?: string;
   /** Material del gimnasio que amplía el hito. */
   enlace?: { texto: string; url: string };
 }
@@ -36,7 +38,7 @@ export const HITOS: Hito[] = [
     anio: 1995,
     titulo: "Nace la Copa Aldo's",
     texto:
-      'Campeonato propio de fisicoculturismo, con US$ 2,000 en premios en efectivo. Se hace diez años seguidos, hasta 2005, y termina en un auditorio de 1,150 butacas.',
+      'Campeonato propio de fisicoculturismo, con US$ 2,000 en premios en efectivo. Se hacen diez, y las últimas llegan al auditorio del colegio San Agustín, de 1,150 butacas.',
     foto: 'archivo-poses',
     alt: 'Atletas ensayando poses sobre el parquet del primer local',
     pie: 'Ensayo de poses en Los Patriotas',
@@ -48,13 +50,13 @@ export const HITOS: Hito[] = [
       'Después de 18 años en la casa, que ya ocupaba tres pisos, el gimnasio se muda a dos cuadras. En mayo inaugura el local de hoy.',
     foto: 'archivo-inauguracion',
     alt: "Banderola de inauguración con el escudo de Aldo's Gym",
-    pie: 'Mayo de 2012',
+    pie: 'La inauguración, en mayo de 2012',
   },
   {
     anio: 2013,
     titulo: 'Abrir de madrugada',
     texto:
-      'Se anuncia como el primer gimnasio del Perú con horario de 24 horas. Un vecino se queja y toca parar. Años después las madrugadas vuelven.',
+      'Se anuncia como el primer gimnasio del Perú con horario de 24 horas. Toca parar un tiempo, pero años después las madrugadas vuelven.',
     foto: 'fachada-2014',
     alt: "Fachada del local de Escardó 374 con el letrero de Aldo's Gym",
     pie: 'La fachada en octubre de 2014',
@@ -97,8 +99,9 @@ export const HITOS: Hito[] = [
   {
     anio: 2026,
     titulo: 'El reloj sigue corriendo',
-    texto: 'Llegan mancuernas Hammer Strength nuevas. La sala sigue despierta de madrugada y el escudo es el mismo de siempre.',
+    texto: 'Llegan mancuernas Hammer Strength nuevas. De madrugada aquí nunca estás solo, y el escudo es el mismo de siempre.',
     foto: 'reloj-2026',
+    encuadre: '50% 14%',
     alt: 'Reloj LED de la sala marcando las 4:02 de la madrugada del 16 de diciembre de 2026',
     pie: '16 de diciembre de 2026, 4:02 a. m.',
   },

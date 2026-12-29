@@ -10,10 +10,12 @@ const planes = PLANES.map((plan, i) => ({
 ---
 
 <section class="precios" id="precios">
-  <h2>Precios sin letra chica</h2>
+  <h2>Precios a la vista</h2>
   <p class="aviso" data-preventa hidden>
     Hasta el 31 de diciembre hay preventa verano 2027: todos los planes con 33 % menos y matrícula gratis.
   </p>
+
+  <p class="aviso" data-sin-preventa>Pregunta por la matrícula al escribirnos.</p>
 
   <ul>
     {
@@ -31,7 +33,7 @@ const planes = PLANES.map((plan, i) => ({
                   Sale a S/ {plan.alMes} al mes.
                 </span>
               )}{' '}
-              {plan.extra && <span>{plan.extra}.</span>}
+              {plan.regalo && <span data-preventa hidden>{plan.regalo}.</span>}
             </span>
             <span class="monto">
               <s data-preventa hidden>
@@ -56,6 +58,7 @@ const planes = PLANES.map((plan, i) => ({
   <p class="juvenil" data-preventa hidden>
     <strong>¿Tienes menos de 18?</strong> Tres meses por S/&nbsp;290 con matrícula gratis, hasta el 31 de diciembre.
   </p>
+  <p class="juvenil" data-preventa hidden>Los planes de preventa no se congelan ni se traspasan.</p>
   <p class="juvenil">Todos los planes incluyen entrenador en sala y control de peso y porcentaje de grasa.</p>
 </section>
 
@@ -67,7 +70,7 @@ const planes = PLANES.map((plan, i) => ({
   }
 
   h2 {
-    font-size: clamp(3.6rem, 11.4vw, 13rem);
+    font-size: clamp(3rem, 6.6vw, 7rem);
   }
 
   .aviso {
@@ -112,8 +115,9 @@ const planes = PLANES.map((plan, i) => ({
   }
 
   .nombre {
-    font: 900 clamp(2.8rem, 6.6vw, 7rem) / 0.9 var(--letra-viga);
+    font: 900 clamp(2.3rem, 4vw, 4.2rem) / 0.95 var(--letra-viga);
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .detalle {
@@ -136,10 +140,11 @@ const planes = PLANES.map((plan, i) => ({
     font-size: 1.35rem;
     font-weight: 600;
     text-decoration-thickness: 3px;
+    white-space: nowrap;
   }
 
   .valor {
-    font: 900 clamp(3.4rem, 8vw, 8.6rem) / 0.86 var(--letra-viga);
+    font: 900 clamp(2.8rem, 4.8vw, 5rem) / 0.9 var(--letra-viga);
     font-variant-numeric: tabular-nums;
   }
 
@@ -165,6 +170,46 @@ const planes = PLANES.map((plan, i) => ({
     font-size: 1.2rem;
   }
 
+  @media (min-width: 861px) {
+    /* Deja libre la esquina del botón de WhatsApp. */
+    ul {
+      margin-right: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1101px) {
+    .precios {
+      display: grid;
+      grid-template: repeat(6, auto) 1fr / minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+
+    .precios > ul {
+      grid-area: 1 / 2 / -1;
+      margin-top: 0;
+    }
+  }
+
+  /* Las cuatro filas comparten columnas: los detalles empiezan todos en el mismo punto. */
+  @media (hover: hover) and (min-width: 1101px) {
+    ul {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    li,
+    a {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+    }
+
+    a::before {
+      inset-inline: -1.5rem;
+    }
+  }
+
   @media (hover: hover) and (min-width: 861px) {
     a:is(:hover, :focus-visible) {
       padding-inline: 1.5rem;
@@ -182,21 +227,24 @@ const planes = PLANES.map((plan, i) => ({
 
   @media (max-width: 860px), (hover: none) {
     a {
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding-block: 1.3rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 1.1rem;
     }
+    /* El monto va a la izquierda: a la derecha lo taparía el botón de WhatsApp. */
     .monto {
-      grid-column: 2;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.3rem;
+      grid-column: 1;
+      grid-row: 2;
+      justify-content: flex-start;
+    }
+    .monto s {
+      order: 1;
     }
     .detalle {
-      grid-row: 2;
+      grid-row: 3;
       grid-column: 1 / -1;
     }
     .pedir {
-      grid-row: 3;
+      grid-row: 4;
       grid-column: 1 / -1;
       opacity: 1;
       color: #fff;

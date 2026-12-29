@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { foto } from '../data/fotos';
 import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
+import { DOMINGO } from '../scripts/horario';
 ---
 
 <section class="visita" id="visitanos">
@@ -19,6 +20,8 @@ import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
     <h2>{GIMNASIO.direccion}</h2>
     <address>
       <p>{GIMNASIO.zona}</p>
+      <p class="horario">Lunes a sábado, 24 horas. Domingo, de {DOMINGO.abre} a. m. a {DOMINGO.cierra - 12} p. m.</p>
+      <p>Estacionamiento en la puerta.</p>
       <p>
         {
           GIMNASIO.telefonos.map((telefono) => (
@@ -61,7 +64,7 @@ import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
   }
 
   h2 {
-    font-size: clamp(3.4rem, 7.4vw, 8rem);
+    font-size: clamp(3rem, 5vw, 5.4rem);
   }
 
   address {
@@ -72,7 +75,7 @@ import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
     font-size: 1.3rem;
   }
 
-  address p:nth-child(2) {
+  address p:has([href^='tel:']) {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.6rem;
@@ -108,7 +111,7 @@ import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
       height: 62vw;
     }
     h2 {
-      font-size: 17vw;
+      font-size: min(14vw, 5rem);
     }
   }
 </style>

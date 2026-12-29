@@ -6,11 +6,12 @@
   --rojo: #d9190f;
   --led: #ff2d1c;
   --suave: #b9b7c9;
+  --whatsapp: #25d366;
 
   --margen: clamp(1.1rem, 4vw, 4.5rem);
   --cabecera: 4rem;
-  --titular: clamp(3.2rem, 9.2vw, 9.5rem);
-  --subtitular: clamp(2rem, 4vw, 3.6rem);
+  --titular: clamp(2.9rem, 6vw, 6.4rem);
+  --subtitular: clamp(1.8rem, 3vw, 2.8rem);
   --empuje: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -30,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  font: 400 1.125rem/1.55 var(--letra-texto);
+  font: 400 clamp(1.125rem, 1rem + 0.2vw, 1.25rem) / 1.55 var(--letra-texto);
   overflow-x: clip;
 }
 
@@ -83,6 +84,8 @@ h2,
 
 h2 {
   font-size: var(--titular);
+  /* Más aire que el resto: las tildes de las mayúsculas chocaban con la línea de arriba. */
+  line-height: 0.93;
 }
 
 h3 {

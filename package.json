@@ -6,7 +6,7 @@
   "description": "Sitio web informativo de Aldo's Gym, gimnasio de San Miguel (Lima) desde 1994.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node src/scripts/animaciones.check.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node src/scripts/horario.check.ts"

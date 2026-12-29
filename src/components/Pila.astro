@@ -5,7 +5,7 @@ import { foto } from '../data/fotos';
 import { SERVICIOS } from '../data/gimnasio';
 ---
 
-<section class="maquina" id="maquinas">
+<section class="maquina">
   <Picture
     src={foto('pila-pesas')}
     widths={[700, 1400]}
@@ -15,7 +15,7 @@ import { SERVICIOS } from '../data/gimnasio';
   />
   <div class="intro">
     <h2>Mueve el pin</h2>
-    <p>Los fierros los ves en cada foto. En estas placas está lo demás que encuentras en el gimnasio.</p>
+    <p>Fierros hay por todos lados. Mueve el pin y mira qué más encuentras.</p>
   </div>
 
   <fieldset>
@@ -74,8 +74,7 @@ import { SERVICIOS } from '../data/gimnasio';
   }
 
   h2 {
-    font-size: clamp(5rem, 13vw, 14rem);
-    line-height: 0.8;
+    font-size: var(--titular);
   }
 
   .intro p {
@@ -256,7 +255,7 @@ import { SERVICIOS } from '../data/gimnasio';
       padding-top: 8.5rem;
     }
     h2 {
-      font-size: 27vw;
+      font-size: min(20vw, 6rem);
     }
     label {
       grid-template-columns: 3rem minmax(0, 1fr) 2rem;

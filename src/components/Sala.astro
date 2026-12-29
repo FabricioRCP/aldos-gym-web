@@ -5,18 +5,16 @@ import { foto } from '../data/fotos';
 import { GIMNASIO, MARCAS } from '../data/gimnasio';
 
 const VISTAS = [
-  { foto: 'sala-racks', pie: 'Bancas y racks, apenas entras' },
   { foto: 'sala-sacrificio', pie: '«El éxito requiere sacrificio», dice la viga' },
   { foto: 'sala-poleas', pie: 'Torre de poleas' },
   { foto: 'sala-hammer', pie: 'Hammer Strength, con discos de verdad' },
   { foto: 'sala-dorian', pie: 'La pared de los campeones' },
-  { foto: 'sala-casilleros', pie: 'Prensa y casilleros a la vista' },
-  { foto: 'sala-espalda', pie: 'De extremo a extremo de la sala' },
+  { foto: 'sala-casilleros', pie: 'Prensa y estantes para tus cosas' },
   { foto: 'tienda', pie: 'Tienda y bebidas' },
 ];
 ---
 
-<section class="sala">
+<section class="sala" id="maquinas">
   <div class="cita">
     <h2>Cambió las máquinas cinco veces. Se quedó con las buenas.</h2>
     <blockquote>
@@ -108,7 +106,7 @@ const VISTAS = [
   }
 
   .marcas {
-    padding: clamp(3rem, 9vh, 6rem) var(--margen) clamp(4rem, 12vh, 8rem);
+    padding: clamp(3rem, 9vh, 6rem) var(--margen) clamp(3rem, 9vh, 6rem);
   }
 
   .marcas p {
@@ -121,7 +119,7 @@ const VISTAS = [
     flex-wrap: wrap;
     column-gap: 0.55em;
     margin-top: 0.8rem;
-    font-size: clamp(2.4rem, 6.3vw, 6.6rem);
+    font-size: clamp(2rem, 4vw, 4.2rem);
     line-height: 0.95;
     color: var(--amarillo);
   }

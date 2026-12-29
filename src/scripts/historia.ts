@@ -33,6 +33,8 @@ const DOBLADA: Punto[] = [
 
 /** Parte del scroll que ocupan los hitos; el resto es para armar el escudo. */
 const FIN_HITOS = 0.84;
+/** El primer hito no suma discos: se empieza con él ya leído, para que la barra se mueva desde el primer giro de rueda. */
+const ARRANQUE = 0.7;
 /** Separación entre discos, en unidades del dibujo. */
 const GROSOR = 4.1;
 
@@ -43,7 +45,7 @@ if (conMovimiento) {
   let textoPrevio = '';
 
   seguirScroll(seccion, (avance, dt) => {
-    const posicion = (avance / FIN_HITOS) * hitos.length;
+    const posicion = ARRANQUE + (avance / FIN_HITOS) * (hitos.length - ARRANQUE);
     const actual = Math.min(hitos.length - 1, Math.floor(posicion));
     const dentro = limitar(posicion - actual);
     const final = tramo(avance, FIN_HITOS, 0.985);
@@ -53,7 +55,7 @@ if (conMovimiento) {
     const carga = desde + (cargas[actual] - desde) * suave(tramo(dentro, 0, 0.36));
 
     hitos.forEach((hito, i) => {
-      const entra = i === 0 ? 1 : tramo(posicion, i + 0.24, i + 0.42);
+      const entra = i === 0 ? 1 : tramo(posicion, i + 0.12, i + 0.3);
       const sale = i === hitos.length - 1 ? tramo(final, 0, 0.12) : tramo(posicion, i + 1, i + 1.12);
       const ver = suave(entra) * (1 - suave(sale));
       hito.style.visibility = ver > 0 ? 'visible' : 'hidden';

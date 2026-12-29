@@ -30,15 +30,15 @@ Los servicios son las placas de una pila de pesas. Se eligen moviendo el pin, co
 
 ### El muro del team
 
-Los 134 atletas que compitieron por el gimnasio entre 1994 y 2015. El cursor los alumbra como una linterna.
+Los 15 atletas con más campeonatos, alumbrados por el cursor como con una linterna. Un desplegable muestra a los 134 que compitieron entre 1994 y 2015.
 
 ![Muro con los nombres de los atletas](docs/capturas/muro.jpg)
 
 ### Últimas noticias
 
-Un letrero LED pasa los titulares y cada nota enlaza al video original.
+Cada nota enlaza al video original. Encima, un letrero LED pasa los titulares.
 
-![Letrero LED con las últimas noticias](docs/capturas/noticias.jpg)
+![Cuatro noticias del gimnasio con su foto y su fecha](docs/capturas/noticias.jpg)
 
 ### En el celular
 
@@ -68,7 +68,7 @@ Otros comandos:
 ```bash
 npm test          # reglas de horario y preventa
 npm run check     # tipos
-npm run build     # genera dist/
+npm run build     # genera dist/ y comprueba que las animaciones del scroll lleguen enteras
 npm run preview   # sirve dist/
 ```
 
@@ -119,8 +119,8 @@ Mientras sea una propuesta, `vercel.json` envía la cabecera `X-Robots-Tag: noin
 - **Historia:** entrevistas a Aldo Lescano en YouTube y publicaciones de la página de Facebook desde 2011.
 - **Muro y visitas de Jay Cutler y Markus Rühl:** publicaciones del gimnasio del 18 y 19 de abril de 2015.
 - **Horario:** ficha de Google Maps del 28 de diciembre de 2026 y entrevista a Aldo Lescano.
-- **Precios:** anuncio de la preventa verano 2027. Las promociones se ocultan solas el 1 de enero de 2027.
-- **Seguidores y recomendación:** Facebook, diciembre de 2026.
+- **Precios:** anuncio de la preventa verano 2027, con sus regalos y condiciones. Todo eso se oculta solo el 1 de enero de 2027.
+- **Seguidores:** Facebook, diciembre de 2026.
 
 ## Derechos
 
