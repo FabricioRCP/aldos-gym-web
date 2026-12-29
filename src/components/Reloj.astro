@@ -1,0 +1,79 @@
+---
+// Reloj LED de siete segmentos, como el que cuelga en la sala. El script solo cambia `data-d`; el CSS enciende los segmentos.
+interface Props {
+  /** Seis dígitos «HHMMSS» o cuatro «HHMM». */
+  digitos?: string;
+  class?: string;
+  /** El tablero de la historia muestra años y lo mueve su propio script, no la hora. */
+  manual?: boolean;
+}
+const { digitos = '000000', class: clase, manual } = Astro.props;
+const SEGMENTOS = {
+  a: 'M10 3h30l-6 7H16z',
+  b: 'M43 6v36l-4 4-4-4V15z',
+  c: 'M43 58v36l-8-9V58l4-4z',
+  d: 'M10 97h30l-6-7H16z',
+  e: 'M7 58v36l8-9V58l-4-4z',
+  f: 'M7 6v36l4 4 4-4V15z',
+  g: 'M13 50l4-4h16l4 4-4 4H17z',
+};
+---
+
+<span class:list={['reloj', clase]} aria-hidden="true" data-reloj data-manual={manual}>
+  {
+    [...digitos].map((n, i) => (
+      <>
+        {i > 0 && i % 2 === 0 && <span class="puntos" />}
+        <svg viewBox="0 0 50 100" class="digito" data-d={n}>
+          {Object.entries(SEGMENTOS).map(([s, d]) => (
+            <path class={s} d={d} />
+          ))}
+        </svg>
+      </>
+    ))
+  }
+</span>
+
+<style>
+  .reloj {
+    --alto: 4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--alto) * 0.1);
+    padding: calc(var(--alto) * 0.22) calc(var(--alto) * 0.3);
+    background: #0a0303;
+    border: 2px solid #2b2b2f;
+    border-radius: 6px;
+    box-shadow: inset 0 0 calc(var(--alto) * 0.5) #0009, 0 0 calc(var(--alto) * 1.4) #ff2d1c2e;
+  }
+
+  .digito {
+    height: var(--alto);
+    width: auto;
+    overflow: visible;
+    transform: skewX(-5deg);
+    fill: #ff2d1c14;
+  }
+
+  .puntos {
+    width: calc(var(--alto) * 0.09);
+    height: calc(var(--alto) * 0.45);
+    margin-inline: calc(var(--alto) * 0.04);
+    background: radial-gradient(circle closest-side, var(--led) 96%, #0000) 0 0 / 100% 30% no-repeat,
+      radial-gradient(circle closest-side, var(--led) 96%, #0000) 0 100% / 100% 30% no-repeat;
+  }
+
+  [data-d='0'] :is(.a, .b, .c, .d, .e, .f),
+  [data-d='1'] :is(.b, .c),
+  [data-d='2'] :is(.a, .b, .d, .e, .g),
+  [data-d='3'] :is(.a, .b, .c, .d, .g),
+  [data-d='4'] :is(.b, .c, .f, .g),
+  [data-d='5'] :is(.a, .c, .d, .f, .g),
+  [data-d='6'] :is(.a, .c, .d, .e, .f, .g),
+  [data-d='7'] :is(.a, .b, .c),
+  [data-d='8'] path,
+  [data-d='9'] :is(.a, .b, .c, .d, .f, .g) {
+    fill: var(--led);
+    filter: drop-shadow(0 0 5px #ff2d1c99);
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import Escudo from './Escudo.astro';
+import { COMO_LLEGAR } from '../data/gimnasio';
+---
+
+<header>
+  <a class="marca" href="#inicio" aria-label="Aldo's Gym, volver al inicio"><Escudo /></a>
+  <nav aria-label="Secciones">
+    <a href="#maquinas">Máquinas</a>
+    <a href="#historia">Historia</a>
+    <a href="#team">Team</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#precios">Precios</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <a class="llegar" href={COMO_LLEGAR} target="_blank" rel="noopener">Cómo llegar</a>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    height: var(--cabecera);
+    padding-inline: var(--margen);
+    background: linear-gradient(#17171c, #000 30%);
+    color: #fff;
+  }
+
+  .marca {
+    align-self: start;
+    margin-top: 0.4rem;
+    flex: none;
+  }
+
+  /* El escudo cuelga un poco por debajo de la viga. */
+  .marca :global(svg) {
+    width: 4.6rem;
+    filter: drop-shadow(0 6px 10px #0008);
+    transition: transform 0.5s var(--empuje);
+    transform-origin: 50% 0;
+  }
+
+  .marca:hover :global(svg) {
+    transform: rotate(-4deg);
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2.2rem);
+    margin-right: auto;
+  }
+
+  nav a,
+  .llegar {
+    padding-block: 0.6rem;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav a {
+    background: linear-gradient(var(--amarillo), var(--amarillo)) 0 85% / 0 3px no-repeat;
+    transition: background-size 0.35s var(--empuje);
+  }
+
+  nav a:hover {
+    background-size: 100% 3px;
+  }
+
+  .llegar {
+    color: var(--amarillo);
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      display: none;
+    }
+    .marca {
+      margin-right: auto;
+    }
+    .marca :global(svg) {
+      width: 4rem;
+    }
+  }
+</style>

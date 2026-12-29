@@ -1,0 +1,49 @@
+---
+// Viga del techo con una frase. Al hacer scroll, la frase corre como si uno pasara caminando por debajo.
+interface Props {
+  frase: string;
+}
+const { frase } = Astro.props;
+---
+
+<div class="viga">
+  <p class="viga-letra"><span>“{frase}”</span><span aria-hidden="true">“{frase}”</span><span aria-hidden="true">“{frase}”</span></p>
+</div>
+
+<style>
+  .viga {
+    position: relative;
+    z-index: 2;
+    overflow: clip;
+    padding-block: clamp(0.9rem, 2.2vw, 2.2rem);
+    background: linear-gradient(#17171c, #000 18% 88%, #26262d);
+    color: #fff;
+  }
+
+  p {
+    display: flex;
+    gap: 0.6em;
+    width: max-content;
+    font-size: clamp(2rem, 5.4vw, 5.4rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      p {
+        animation: pasar linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes pasar {
+    from {
+      transform: translateX(-4%);
+    }
+    to {
+      transform: translateX(-36%);
+    }
+  }
+</style>

@@ -1,0 +1,210 @@
+---
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { RESENAS } from '../data/gente';
+
+const MOMENTOS = [
+  {
+    foto: 'noche-fierrera',
+    alt: "Alumnos y atletas reunidos frente a una pantalla con el escudo de Aldo's Gym",
+    titulo: 'Noche Fierrera',
+    texto: 'La sala se vuelve escenario para celebrar al team.',
+  },
+  {
+    foto: 'halloween',
+    alt: 'Dos alumnos disfrazados frente al escudo del gimnasio cubierto de telarañas',
+    titulo: 'Halloween',
+    texto: 'También se entrena con máscara.',
+  },
+  {
+    foto: 'mazetoso',
+    alt: 'Mazetoso, un oso musculoso con el bividí rojo del gimnasio, en su empaque',
+    titulo: 'Mazetoso',
+    texto: 'El oso de la casa, 100 % fierrero.',
+  },
+];
+---
+
+<section class="comunidad">
+  <figure class="grupo">
+    <Picture
+      src={foto('grupo')}
+      widths={[720, 1280]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      quality={70}
+      alt="Alumnos riéndose y posando juntos entre las máquinas, bajo la viga que dice Juntos hasta la última repetición"
+    />
+    <figcaption>
+      <h2>No son sus máquinas, es su gente</h2>
+      <p>Así lo resume una alumna.</p>
+    </figcaption>
+  </figure>
+
+  <ul class="resenas">
+    {
+      RESENAS.map((resena) => (
+        <li>
+          <blockquote>«{resena.texto}»</blockquote>
+          <cite>{resena.autor}</cite>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="cifras">
+    <strong>48 mil personas</strong> siguen al gimnasio en Facebook y <strong>el 86 % lo recomienda</strong>, sobre 1,029
+    opiniones.
+  </p>
+
+  <ul class="momentos">
+    {
+      MOMENTOS.map((momento) => (
+        <li>
+          <Picture
+            src={foto(momento.foto)}
+            widths={[480, 900]}
+            sizes="(max-width: 860px) 92vw, 33vw"
+            formats={['avif', 'webp']}
+            alt={momento.alt}
+          />
+          <h3>{momento.titulo}</h3>
+          <p>{momento.texto}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .comunidad {
+    background: var(--luz);
+    color: #000;
+    padding-bottom: clamp(5rem, 14vh, 9rem);
+  }
+
+  .grupo {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+    color: #fff;
+    background: #000;
+  }
+
+  .grupo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  .grupo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0000 40%, #000c 85%);
+  }
+
+  .grupo figcaption {
+    position: absolute;
+    inset: auto var(--margen) clamp(1.8rem, 6vh, 4rem);
+    z-index: 1;
+  }
+
+  .grupo h2 {
+    font-size: clamp(3.2rem, 9.6vw, 11rem);
+  }
+
+  .grupo p {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .grupo :global(img) {
+        animation: acercar linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes acercar {
+    from {
+      transform: scale(1.22);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .resenas {
+    padding: clamp(4rem, 12vh, 8rem) var(--margen) 0;
+  }
+
+  .resenas li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 0.6rem 3rem;
+    align-items: baseline;
+    padding-block: clamp(1.4rem, 3.4vh, 2.4rem);
+    border-bottom: 3px solid #000;
+  }
+
+  .resenas blockquote {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  cite {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .cifras {
+    max-width: 44ch;
+    margin: clamp(2rem, 6vh, 4rem) var(--margen) 0;
+    font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+    line-height: 1.35;
+  }
+
+  .momentos {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1fr;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(3.5rem, 10vh, 7rem) var(--margen) 0;
+  }
+
+  .momentos :global(img) {
+    width: 100%;
+    height: clamp(20rem, 54vh, 34rem);
+    object-fit: cover;
+  }
+
+  .momentos h3 {
+    margin-top: 1rem;
+  }
+
+  .momentos p {
+    max-width: 32ch;
+  }
+
+  @media (max-width: 860px) {
+    .resenas li,
+    .momentos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .momentos {
+      row-gap: 2.5rem;
+    }
+    .grupo h2 {
+      font-size: 17vw;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Logo completo del gimnasio. `borde` agrega el filo blanco que lo separa de un fondo negro.
+import { ATLETA, BARRA, DISCOS, ESCUDO, LETRAS, ROJO, VISTA } from '../data/escudo';
+
+interface Props {
+  class?: string;
+  titulo?: string;
+}
+const { class: clase, titulo } = Astro.props;
+const [a, b, c, d] = BARRA;
+---
+
+<svg viewBox={VISTA} class={clase} role={titulo ? 'img' : undefined} aria-hidden={titulo ? undefined : 'true'}>
+  {titulo && <title>{titulo}</title>}
+  <path d={ESCUDO} fill="#000" stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"></path>
+  <path d={ROJO} fill="#d9190f"></path>
+  <path d={LETRAS}></path>
+  <path d={`M${a}C${b} ${c} ${d}`} fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
+  <path d={ATLETA} fill="#fff"></path>
+  <path d={DISCOS} fill="#fff"></path>
+</svg>

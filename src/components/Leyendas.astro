@@ -1,0 +1,201 @@
+---
+// Pared con cuadros colgados, como la que hay en la sala. Al pasar el cursor, el cuadro se mece en su clavo.
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+
+const CUADROS = [
+  {
+    area: 'a',
+    foto: 'coleman-llegada',
+    alt: "Ronnie Coleman con muletas y polera roja de Aldo's Gym, llegando de noche al gimnasio",
+    nombre: 'Ronnie Coleman',
+    texto: 'Ocho veces Mr. Olympia. Llegó el 22 de febrero de 2017.',
+  },
+  {
+    area: 'b',
+    foto: 'dorian-sala',
+    alt: 'Dorian Yates en la sala, bajo una viga con frase, mirando a un alumno en una máquina',
+    nombre: 'Dorian Yates',
+    texto: 'Seis veces Mr. Olympia. Enseñó aquí en 2022 y volvió en junio de 2025.',
+  },
+  {
+    area: 'c',
+    foto: 'glass',
+    alt: 'Charles Glass y Aldo Lescano abrazados detrás de una mesa',
+    nombre: 'Charles Glass',
+    texto: 'Entrenador de campeones. Junio de 2017.',
+  },
+  {
+    area: 'd',
+    foto: 'coleman-charla',
+    alt: 'Sala llena de alumnos sentados escuchando a Ronnie Coleman',
+    nombre: 'Sillas hasta la puerta',
+    texto: 'Así se escuchó a Coleman, entre las máquinas.',
+  },
+  {
+    area: 'e',
+    foto: 'arevalo',
+    alt: 'Pablo Arévalo y Aldo Lescano en la sala',
+    nombre: 'Pablo Arévalo',
+    texto: 'Entrenamiento y entrevista. Agosto de 2021.',
+  },
+  {
+    area: 'f',
+    foto: 'dorian-grupo',
+    alt: 'Grupo de alumnos sonrientes en la sala después del taller',
+    nombre: 'Después de la clase',
+    texto: 'Alumnos del taller de Dorian Yates.',
+  },
+];
+---
+
+<section class="pared" id="leyendas">
+  <h2>Los de los afiches también vinieron</h2>
+  <ul>
+    {
+      CUADROS.map((cuadro) => (
+        <li style={`grid-area:${cuadro.area}`} class={`cuadro ${cuadro.area}`}>
+          <figure>
+            <div class="marco">
+              <Picture
+                src={foto(cuadro.foto)}
+                widths={[480, 900, 1500]}
+                sizes={cuadro.area === 'a' || cuadro.area === 'd' ? '(max-width: 860px) 92vw, 55vw' : '(max-width: 860px) 92vw, 28vw'}
+                formats={['avif', 'webp']}
+                alt={cuadro.alt}
+              />
+            </div>
+            <figcaption>
+              <strong>{cuadro.nombre}</strong>
+              {cuadro.texto}
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="resto">
+    También pasaron por el gimnasio Jay Cutler, Markus Rühl, Shawn Ray, Raúl Carrasco y Yarishna Ayala.
+  </p>
+</section>
+
+<style>
+  .pared {
+    padding: clamp(6rem, 16vh, 11rem) var(--margen) clamp(5rem, 13vh, 9rem);
+    background: radial-gradient(120% 60% at 50% 0, #fff, var(--luz) 60%, #cfccdf);
+    color: #000;
+  }
+
+  h2 {
+    max-width: 12ch;
+  }
+
+  ul {
+    display: grid;
+    grid-template: 'a a b' auto 'c d d' auto 'e f f' auto / 1fr 1fr 1fr;
+    gap: clamp(3rem, 8vh, 6rem) clamp(1.6rem, 4vw, 4.5rem);
+    align-items: center;
+    margin-top: clamp(4rem, 10vh, 7rem);
+  }
+
+  /* Clavo y cordel. */
+  .marco {
+    position: relative;
+    padding: clamp(0.7rem, 1.3vw, 1.3rem);
+    background: linear-gradient(135deg, #2a2a30, #000 40%);
+    box-shadow: 0 2px 2px #0003, 0 26px 34px -12px #1a163059;
+    transform-origin: 50% -3.2rem;
+  }
+
+  .marco::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 9rem;
+    height: 2.2rem;
+    translate: -50%;
+    background: linear-gradient(to top left, #0000 49.2%, #3a3944 49.2% 50.8%, #0000 50.8%) 0 0 / 50% 100% no-repeat,
+      linear-gradient(to top right, #0000 49.2%, #3a3944 49.2% 50.8%, #0000 50.8%) 100% 0 / 50% 100% no-repeat;
+  }
+
+  .marco::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 1.95rem);
+    width: 0.55rem;
+    aspect-ratio: 1;
+    translate: -50%;
+    border-radius: 50%;
+    background: #000;
+  }
+
+  .marco :global(img) {
+    width: 100%;
+    border: clamp(0.4rem, 0.8vw, 0.8rem) solid #fff;
+  }
+
+  .b .marco :global(img),
+  .c .marco :global(img) {
+    aspect-ratio: 4 / 5.6;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 1.4rem;
+    max-width: 34ch;
+    line-height: 1.4;
+  }
+
+  figcaption strong {
+    display: block;
+    font: 900 2rem / 1 var(--letra-viga);
+  }
+
+  .resto {
+    margin-top: clamp(4rem, 10vh, 7rem);
+    max-width: 38ch;
+    font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cuadro:hover .marco {
+      animation: mecer 1.6s ease-out;
+    }
+  }
+
+  @keyframes mecer {
+    12% {
+      rotate: 1.8deg;
+    }
+    32% {
+      rotate: -1.3deg;
+    }
+    54% {
+      rotate: 0.8deg;
+    }
+    76% {
+      rotate: -0.35deg;
+    }
+  }
+
+  @media (max-width: 860px) {
+    ul {
+      grid-template: 'a a' auto 'b c' auto 'd d' auto 'e f' auto / 1fr 1fr;
+      gap: 4rem 1.2rem;
+      align-items: start;
+    }
+    .marco::before {
+      width: 6rem;
+    }
+    figcaption strong {
+      font-size: 1.6rem;
+    }
+    figcaption {
+      font-size: 1rem;
+    }
+  }
+</style>

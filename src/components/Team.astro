@@ -1,0 +1,204 @@
+---
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { TEAM } from '../data/gente';
+import { ATLETAS, CAMPEONES } from '../data/muro';
+---
+
+<section class="team" id="team">
+  <div class="intro">
+    <h2>Team Aldo's</h2>
+    <p>
+      Entre enero y febrero de cada año el gimnasio entrevista a quienes quieren competir. Los que quedan reciben
+      preparación y apoyo económico para subir a la tarima.
+    </p>
+  </div>
+
+  <ul class="tiras" aria-label="Atletas del team">
+    {
+      TEAM.map((atleta) => (
+        <li tabindex="0">
+          <Picture
+            src={foto(`team/${atleta.foto}`)}
+            widths={[300, 600]}
+            sizes="(max-width: 860px) 70vw, 24rem"
+            formats={['avif', 'webp']}
+            alt={`Foto de ${atleta.nombre}`}
+          />
+          <p>
+            <strong>{atleta.nombre}</strong>
+            <span>{atleta.categoria}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="muro">
+    <h3>{ATLETAS.length} atletas compitieron por este escudo entre 1994 y 2015</h3>
+    <p class="clave">
+      Es la lista oficial que publicó el gimnasio por sus 21 años. En amarillo, los que más campeonatos ganaron.
+    </p>
+    <ul class="nombres viga-letra" data-foco>
+      {ATLETAS.map((nombre) => <li class:list={{ campeon: CAMPEONES.has(nombre) }}>{nombre}</li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '../scripts/foco.ts';
+</script>
+
+<style>
+  .team {
+    background: var(--negro);
+    padding-top: clamp(6rem, 16vh, 11rem);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 2rem clamp(2rem, 6vw, 7rem);
+    align-items: end;
+    padding-inline: var(--margen);
+  }
+
+  h2 {
+    font-size: clamp(5rem, 16vw, 18rem);
+    line-height: 0.78;
+  }
+
+  .intro p {
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  }
+
+  .tiras {
+    display: flex;
+    gap: 4px;
+    height: min(78vh, 46rem);
+    margin-top: clamp(2.5rem, 7vh, 5rem);
+  }
+
+  .tiras li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.7s var(--empuje);
+  }
+
+  .tiras :global(img) {
+    position: absolute;
+    left: 50%;
+    width: max(100%, 25rem);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    translate: -50%;
+    filter: grayscale(1) contrast(1.12) brightness(0.72);
+    transition: filter 0.5s;
+  }
+
+  .tiras p {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 5rem 1.2rem 1.1rem;
+    background: linear-gradient(#0000, #000d);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .tiras strong {
+    display: block;
+    font: 900 clamp(1.8rem, 2.6vw, 2.8rem) / 1 var(--letra-viga);
+  }
+
+  .muro {
+    padding: clamp(5rem, 14vh, 9rem) var(--margen);
+  }
+
+  .muro h3 {
+    max-width: 22ch;
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    line-height: 0.92;
+  }
+
+  .clave {
+    max-width: 52ch;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: var(--suave);
+  }
+
+  /* Los nombres reciben la luz del cursor, como si uno alumbrara la pared. */
+  .nombres {
+    --x: 50vw;
+    --y: 30vh;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    margin-top: 2.5rem;
+    font-size: clamp(1.6rem, 3.05vw, 3.3rem);
+    line-height: 1;
+    color: #0000;
+    background: radial-gradient(circle 22vw at var(--x) var(--y), #fff 20%, #8d8b9a) text;
+  }
+
+  .campeon {
+    color: var(--amarillo);
+  }
+
+  @media (min-width: 861px) {
+    .tiras li:is(:hover, :focus) {
+      flex-grow: 7;
+    }
+
+    /* Mientras nadie elige, el primer atleta queda abierto. */
+    .tiras:not(:hover, :focus-within) li:first-child {
+      flex-grow: 7;
+    }
+
+    .tiras li:is(:hover, :focus) :global(img),
+    .tiras:not(:hover, :focus-within) li:first-child :global(img) {
+      filter: none;
+    }
+
+    .tiras li:is(:hover, :focus) p,
+    .tiras:not(:hover, :focus-within) li:first-child p {
+      opacity: 1;
+      transition-delay: 0.25s;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    h2 {
+      font-size: 26vw;
+    }
+    .tiras {
+      height: 68vh;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .tiras li {
+      flex: none;
+      width: 72vw;
+      scroll-snap-align: center;
+    }
+    .tiras p {
+      opacity: 1;
+    }
+    .tiras :global(img) {
+      filter: none;
+    }
+    .nombres {
+      font-size: 7.4vw;
+      background-image: radial-gradient(circle 60vw at var(--x) var(--y), #fff 20%, #8d8b9a);
+    }
+  }
+</style>

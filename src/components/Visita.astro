@@ -1,0 +1,114 @@
+---
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { COMO_LLEGAR, GIMNASIO, MAPA, enlaceWhatsApp } from '../data/gimnasio';
+---
+
+<section class="visita" id="visitanos">
+  <figure>
+    <Picture
+      src={foto('fachada')}
+      widths={[900, 1600, 2400]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      quality={62}
+      alt="Fachada de Aldo's Gym en la avenida Rafael Escardó"
+    />
+  </figure>
+  <div class="datos">
+    <h2>{GIMNASIO.direccion}</h2>
+    <address>
+      <p>{GIMNASIO.zona}</p>
+      <p>
+        {
+          GIMNASIO.telefonos.map((telefono) => (
+            <a href={`tel:+51${telefono.replaceAll(' ', '')}`}>{telefono}</a>
+          ))
+        }
+      </p>
+      <p><a href={`mailto:${GIMNASIO.correo}`}>{GIMNASIO.correo}</a></p>
+    </address>
+    <div class="acciones">
+      <a class="boton" href={COMO_LLEGAR} target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="enlace" href={enlaceWhatsApp("Hola, quiero conocer Aldo's Gym. ¿Puedo pasar a ver la sala?")} target="_blank" rel="noopener">
+        Avisar que voy
+      </a>
+    </div>
+  </div>
+  <iframe src={MAPA} title="Mapa con la ubicación de Aldo's Gym" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<style>
+  .visita {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--negro);
+  }
+
+  figure {
+    grid-column: 1 / -1;
+    overflow: clip;
+  }
+
+  figure :global(img) {
+    width: 100%;
+    height: min(92vh, 52vw);
+    object-fit: cover;
+  }
+
+  .datos {
+    padding: clamp(3rem, 9vh, 6rem) var(--margen);
+  }
+
+  h2 {
+    font-size: clamp(3.4rem, 7.4vw, 8rem);
+  }
+
+  address {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.8rem;
+    font-style: normal;
+    font-size: 1.3rem;
+  }
+
+  address p:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.6rem;
+    font-weight: 700;
+  }
+
+  address a {
+    text-underline-offset: 0.25em;
+    padding-block: 0.2rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 26rem;
+    border: 0;
+    filter: grayscale(1) invert(0.92) contrast(0.95);
+  }
+
+  @media (max-width: 860px) {
+    .visita {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    figure :global(img) {
+      height: 62vw;
+    }
+    h2 {
+      font-size: 17vw;
+    }
+  }
+</style>

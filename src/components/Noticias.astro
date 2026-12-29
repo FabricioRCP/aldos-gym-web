@@ -1,0 +1,207 @@
+---
+// Letrero LED con los titulares y, debajo, las novedades más recientes.
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { NOTICIAS } from '../data/noticias';
+
+const recientes = NOTICIAS.slice(0, 4);
+const fechaLarga = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<section class="noticias" id="noticias">
+  <div class="letrero" aria-hidden="true">
+    <div class="corre">
+      {
+        [0, 1].map(() => (
+          <p>
+            <span data-preventa hidden>
+              Preventa verano 2027: 33 % menos
+            </span>
+            {recientes.map(({ letrero }) => (
+              <span>{letrero}</span>
+            ))}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+
+  <h2>Últimas noticias</h2>
+
+  <ol>
+    {
+      recientes.map((noticia) => (
+        <li class:list={{ 'solo-texto': !noticia.foto }}>
+          <article>
+            {noticia.foto && (
+              <div class="foto">
+                <Picture
+                  src={foto(`noticias/${noticia.foto}`)}
+                  widths={[400, 686]}
+                  sizes="(max-width: 860px) 78vw, 26vw"
+                  formats={['avif', 'webp']}
+                  alt={noticia.alt ?? ''}
+                />
+              </div>
+            )}
+            <time datetime={noticia.fecha}>{fechaLarga.format(new Date(noticia.fecha))}</time>
+            <h3>{noticia.titulo}</h3>
+            <p>{noticia.texto}</p>
+            <a class="enlace" href={noticia.enlace} target="_blank" rel="noopener">
+              Ver el video<span class="oculto-visual"> de «{noticia.titulo}» en Facebook</span>
+            </a>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .noticias {
+    background: var(--negro);
+    padding-bottom: clamp(5rem, 14vh, 9rem);
+  }
+
+  /* Matriz de puntos: el texto corre por detrás de una máscara fija, así cada punto se prende y se apaga. */
+  .letrero {
+    --punto: clamp(5px, 0.52vw, 8px);
+    position: relative;
+    overflow: hidden;
+    padding-block: calc(var(--punto) * 3);
+    border-block: 6px solid #1d1d22;
+    background: radial-gradient(circle, #3a0d09 32%, #0000 38%) 0 0 / var(--punto) var(--punto), #0a0303;
+  }
+
+  .corre {
+    display: flex;
+    width: max-content;
+    animation: correr 38s linear infinite;
+  }
+
+  .letrero:hover .corre {
+    animation-play-state: paused;
+  }
+
+  .letrero p {
+    display: flex;
+    flex: none;
+  }
+
+  .letrero span {
+    padding-right: 1.4em;
+    font: 900 calc(var(--punto) * 19) / 1 var(--letra-viga);
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--led);
+  }
+
+  .letrero span[hidden] {
+    display: none;
+  }
+
+  /* Rejilla que recorta el texto en puntos. */
+  .letrero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #0000 44%, #0a0303 55%) 0 0 / var(--punto) var(--punto);
+  }
+
+  @keyframes correr {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  h2 {
+    padding: clamp(3.5rem, 11vh, 7rem) var(--margen) 0;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.9fr 1fr;
+    gap: clamp(1.2rem, 2.6vw, 2.8rem);
+    align-items: end;
+    padding: clamp(2.5rem, 7vh, 5rem) var(--margen) 0;
+  }
+
+  /* Contiene el texto oculto de cada enlace: sin esto ensancha la página en móvil. */
+  li {
+    position: relative;
+  }
+
+  .foto {
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+    aspect-ratio: 4 / 5.4;
+  }
+
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.9s var(--empuje);
+  }
+
+  li:hover .foto :global(img) {
+    scale: 1.05;
+  }
+
+  time {
+    font-weight: 700;
+    color: var(--amarillo);
+  }
+
+  h3 {
+    margin-top: 0.3rem;
+    font-size: clamp(2rem, 2.9vw, 3.1rem);
+  }
+
+  article p {
+    margin: 0.7rem 0 0.9rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .solo-texto {
+    align-self: stretch;
+  }
+
+  /* Sin foto, la noticia se vuelve un aviso como los que hay pegados en la sala. */
+  .solo-texto article {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    padding: 1.4rem;
+    background: var(--amarillo);
+    color: #000;
+  }
+
+  .solo-texto time {
+    color: inherit;
+  }
+
+  .solo-texto h3 {
+    font-size: clamp(2.4rem, 3.8vw, 4rem);
+    line-height: 0.88;
+  }
+
+  @media (max-width: 1100px) {
+    ol {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--margen);
+      scrollbar-width: none;
+    }
+    li {
+      flex: none;
+      width: min(78vw, 24rem);
+      scroll-snap-align: start;
+    }
+  }
+</style>

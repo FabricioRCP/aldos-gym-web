@@ -1,0 +1,169 @@
+---
+// Paseo lateral por la sala: en escritorio el scroll empuja las fotos; en móvil se deslizan con el dedo.
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { GIMNASIO, MARCAS } from '../data/gimnasio';
+
+const VISTAS = [
+  { foto: 'sala-racks', pie: 'Bancas y racks, apenas entras' },
+  { foto: 'sala-sacrificio', pie: '«El éxito requiere sacrificio», dice la viga' },
+  { foto: 'sala-poleas', pie: 'Torre de poleas' },
+  { foto: 'sala-hammer', pie: 'Hammer Strength, con discos de verdad' },
+  { foto: 'sala-dorian', pie: 'La pared de los campeones' },
+  { foto: 'sala-casilleros', pie: 'Prensa y casilleros a la vista' },
+  { foto: 'sala-espalda', pie: 'De extremo a extremo de la sala' },
+  { foto: 'tienda', pie: 'Tienda y bebidas' },
+];
+---
+
+<section class="sala">
+  <div class="cita">
+    <h2>Cambió las máquinas cinco veces. Se quedó con las buenas.</h2>
+    <blockquote>
+      <p>«Todas las marcas tienen sus máquinas buenas, más o menos y malas. Yo me he quedado con las buenas.»</p>
+      <footer>{GIMNASIO.fundador}</footer>
+    </blockquote>
+  </div>
+
+  <div class="paseo" style={`--fotos:${VISTAS.length}`}>
+    <ul tabindex="0" aria-label="Fotos de la sala">
+      {
+        VISTAS.map((vista) => (
+          <li>
+            <figure>
+              <Picture
+                src={foto(vista.foto)}
+                widths={[800, 1400, 2000]}
+                sizes="(max-width: 860px) 86vw, 100vh"
+                formats={['avif', 'webp']}
+                quality={60}
+                alt=""
+              />
+              <figcaption>{vista.pie}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="marcas">
+    <p>El 85 % de las máquinas es importado.</p>
+    <ul class="viga-letra">{MARCAS.map((marca) => <li>{marca}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .sala {
+    background: var(--negro);
+    overflow-x: clip;
+  }
+
+  .cita {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 2rem clamp(2rem, 6vw, 7rem);
+    align-items: end;
+    padding: clamp(6rem, 18vh, 12rem) var(--margen) clamp(3rem, 8vh, 6rem);
+  }
+
+  blockquote p {
+    font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  blockquote footer {
+    margin-top: 0.8rem;
+    color: var(--amarillo);
+    font-weight: 600;
+  }
+
+  .paseo > ul {
+    display: flex;
+    gap: clamp(0.6rem, 1.2vw, 1.2rem);
+    padding-inline: var(--margen);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: none;
+  }
+
+  .paseo li {
+    flex: none;
+    width: 86vw;
+    scroll-snap-align: start;
+  }
+
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  figcaption {
+    padding-top: 0.8rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .marcas {
+    padding: clamp(3rem, 9vh, 6rem) var(--margen) clamp(4rem, 12vh, 8rem);
+  }
+
+  .marcas p {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .marcas ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.55em;
+    margin-top: 0.8rem;
+    font-size: clamp(2.4rem, 6.3vw, 6.6rem);
+    line-height: 0.95;
+    color: var(--amarillo);
+  }
+
+  @media (max-width: 860px) {
+    .cita {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .paseo {
+        height: calc(var(--fotos) * 46vh + 100vh);
+        view-timeline: --paseo;
+      }
+
+      .paseo > ul {
+        position: sticky;
+        top: var(--cabecera);
+        width: max-content;
+        height: calc(100vh - var(--cabecera));
+        align-items: center;
+        overflow: visible;
+        animation: caminar linear both;
+        animation-timeline: --paseo;
+        animation-range: contain 0% contain 100%;
+      }
+
+      .paseo li {
+        width: min(112vh, 74vw);
+      }
+
+      figure :global(img) {
+        aspect-ratio: 16 / 10;
+      }
+    }
+  }
+
+  @keyframes caminar {
+    to {
+      transform: translateX(calc(100vw - 100%));
+    }
+  }
+</style>

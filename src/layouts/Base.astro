@@ -1,0 +1,87 @@
+---
+import '../styles/base.css';
+import { Font } from 'astro:assets';
+import { GIMNASIO } from '../data/gimnasio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+const { titulo, descripcion } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL('/compartir.jpg', Astro.site).href;
+
+const DIAS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const ficha = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: GIMNASIO.nombre,
+  url,
+  image: imagen,
+  description: descripcion,
+  foundingDate: GIMNASIO.fundacion,
+  founder: { '@type': 'Person', name: GIMNASIO.fundador },
+  telephone: GIMNASIO.telefonos.map((t) => `+51 ${t}`),
+  email: GIMNASIO.correo,
+  currenciesAccepted: 'PEN',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: GIMNASIO.direccion,
+    addressLocality: 'San Miguel',
+    addressRegion: 'Lima',
+    addressCountry: 'PE',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: GIMNASIO.lat, longitude: GIMNASIO.lon },
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: DIAS, opens: '00:00', closes: '23:59' },
+  sameAs: [GIMNASIO.facebook],
+};
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={GIMNASIO.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sala de Aldo's Gym con el escudo del gimnasio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--letra-viga" preload />
+    <Font cssVariable="--letra-texto" preload />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    padding: 0.8rem 1.2rem;
+    background: var(--amarillo);
+    color: #000;
+    font-weight: 700;
+    translate: 0 -200%;
+  }
+
+  .saltar:focus {
+    translate: 0;
+  }
+</style>

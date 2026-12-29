@@ -1,0 +1,326 @@
+---
+// Portada: uno entra caminando a la sala. El scroll mueve la cámara cuadro a cuadro por el recorrido real.
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { COMO_LLEGAR, enlaceWhatsApp } from '../data/gimnasio';
+import Reloj from './Reloj.astro';
+
+const CUADROS = 78;
+const PASOS = ['Pasa, esta es la sala', 'Aquí nadie te pone horario', 'Y siempre hay un entrenador'];
+---
+
+<section class="entrada" id="inicio" data-entrada data-cuadros={CUADROS}>
+  <div class="escena">
+    <div class="vista">
+      <Picture
+        src={foto('entrada')}
+        widths={[1280, 1920, 2560]}
+        formats={['avif']}
+        quality={62}
+        sizes="100vw"
+        alt="Sala de Aldo's Gym: racks amarillos, bancas, filas de mancuernas y vigas negras con frases"
+        loading="eager"
+        fetchpriority="high"
+        class="ancho"
+      />
+      <Picture
+        src={foto('entrada-alto')}
+        widths={[720, 1215]}
+        formats={['avif']}
+        quality={55}
+        sizes="100vw"
+        alt=""
+        loading="lazy"
+        class="alto"
+      />
+      <canvas aria-hidden="true"></canvas>
+    </div>
+
+    <div class="colgante" data-colgante>
+      <Reloj class="reloj-sala" />
+      <span>Hora de Lima</span>
+    </div>
+
+    <div class="portada" data-portada>
+      <h1><span>Aldo's Gym</span> <span data-estado>está abierto</span></h1>
+      <div class="pie">
+        <p data-aviso>El gimnasio de los fierreros de San Miguel desde 1994. Hoy, abierto las 24 horas.</p>
+        <div class="acciones">
+          <a class="boton" href={enlaceWhatsApp("Hola, quiero entrenar en Aldo's Gym. ¿Me dan información?")} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="enlace" href={COMO_LLEGAR} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+
+    <ol class="pasos">
+      {PASOS.map((paso) => <li class="viga-letra" data-paso><span>{paso}</span></li>)}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '../scripts/entrada.ts';
+</script>
+
+<style>
+  .entrada {
+    height: 380vh;
+    background: var(--negro);
+  }
+
+  .escena {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .vista,
+  .vista :global(picture),
+  .vista :global(img),
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .vista :global(img) {
+    object-fit: cover;
+  }
+
+  .vista {
+    animation: encender 1.5s linear both;
+  }
+
+  /* Sombra para leer el titular sin apagar la sala. */
+  .vista::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0009, #0000 26%, #0000 42%, #000c 82%, #000);
+  }
+
+  canvas {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  canvas.listo {
+    opacity: 1;
+  }
+
+  /* Los tubos de luz parpadean al prender, una sola vez. */
+  @keyframes encender {
+    0%,
+    9%,
+    13%,
+    24%,
+    27% {
+      filter: brightness(0.06);
+    }
+    11% {
+      filter: brightness(0.7);
+    }
+    25.5% {
+      filter: brightness(0.9);
+    }
+    32%,
+    36% {
+      filter: brightness(1.25);
+    }
+    34% {
+      filter: brightness(0.4);
+    }
+    60%,
+    100% {
+      filter: brightness(1);
+    }
+  }
+
+  .colgante {
+    position: absolute;
+    top: var(--cabecera);
+    right: var(--margen);
+    display: grid;
+    justify-items: center;
+    padding-top: clamp(1.5rem, 6vh, 4rem);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transform-origin: 50% 0;
+    animation: colgar 1.8s 0.5s var(--empuje) both;
+  }
+
+  /* Varillas que sujetan el reloj a la viga de la cabecera. */
+  .colgante::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 19%;
+    width: 62%;
+    height: clamp(1.5rem, 6vh, 4rem);
+    border-inline: 3px solid #2b2b2f;
+  }
+
+  .colgante span:last-child {
+    margin-top: 0.6rem;
+    text-shadow: 0 1px 8px #000;
+  }
+
+  .colgante :global(.reloj-sala) {
+    --alto: clamp(2.4rem, 5.4vw, 5rem);
+  }
+
+  @keyframes colgar {
+    from {
+      transform: translateY(-110%);
+    }
+    55% {
+      transform: translateY(0) rotate(1.6deg);
+    }
+    78% {
+      transform: rotate(-0.8deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .portada {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0 var(--margen) clamp(1.4rem, 4vh, 3rem);
+    transform-origin: 50% 0;
+  }
+
+  h1 {
+    font-size: min(10.9vw, 34vh);
+    line-height: 0.84;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  h1 span {
+    display: inline-block;
+    clip-path: inset(-10% -5% -5%);
+  }
+
+  h1 span {
+    animation: levantar 1.1s 0.55s var(--empuje) both;
+  }
+
+  h1 span + span {
+    animation-delay: 0.72s;
+  }
+
+  @keyframes levantar {
+    from {
+      transform: translateY(70%);
+      opacity: 0;
+    }
+  }
+
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-top: clamp(0.9rem, 2.4vh, 1.6rem);
+    padding-right: 5rem;
+    animation: levantar 1s 1s var(--empuje) both;
+  }
+
+  .pie p {
+    max-width: 34ch;
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    line-height: 1.35;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .pasos li {
+    position: absolute;
+    left: var(--margen);
+    bottom: clamp(2rem, 9vh, 6rem);
+    max-width: 11ch;
+    font-size: min(12vw, 24vh);
+    color: #fff;
+    opacity: var(--ver, 0);
+    transform: translateY(calc((1 - var(--ver, 0)) * var(--lado, 1) * 3rem));
+  }
+
+  .alto {
+    display: none;
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .entrada {
+      height: 360vh;
+    }
+    .vista :global(picture:has(.ancho)) {
+      display: none;
+    }
+    .vista :global(.alto) {
+      display: block;
+    }
+    /* Cada mitad del titular ocupa todo el ancho, como un afiche. */
+    h1 {
+      font-size: min(23vw, 17vh);
+      white-space: normal;
+    }
+    h1 span {
+      display: block;
+    }
+    h1 span + span {
+      font-size: 0.8em;
+    }
+    .colgante {
+      right: auto;
+      left: 50%;
+      margin-left: calc(50vw * -1);
+      width: 100vw;
+    }
+    .colgante::before {
+      left: calc(50% - 5.5rem);
+      width: 11rem;
+    }
+    .colgante :global(.reloj-sala) {
+      --alto: 13vw;
+    }
+    .pasos li {
+      font-size: 21vw;
+      bottom: 12vh;
+    }
+    .pie {
+      padding-right: 0;
+    }
+    .acciones {
+      padding-right: 4.5rem;
+    }
+  }
+
+  @media (min-aspect-ratio: 4/5) {
+    .vista :global(picture:has(.alto)) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entrada {
+      height: auto;
+    }
+    .escena {
+      position: relative;
+    }
+    .pasos {
+      display: none;
+    }
+  }
+</style>

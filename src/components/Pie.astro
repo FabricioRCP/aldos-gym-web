@@ -1,0 +1,53 @@
+---
+import { GIMNASIO } from '../data/gimnasio';
+import Escudo from './Escudo.astro';
+import Viga from './Viga.astro';
+---
+
+<footer>
+  <Viga frase="Juntos hasta la última repetición" />
+  <div class="base">
+    <Escudo class="escudo-pie" titulo="Escudo de Aldo's Gym" />
+    <p>{GIMNASIO.nombre}, {GIMNASIO.zona}. Desde 1994.</p>
+    <p><a href={GIMNASIO.facebook} target="_blank" rel="noopener">Facebook del gimnasio</a></p>
+    <p class="credito">Sitio hecho por <a href="https://disca-web.vercel.app" target="_blank" rel="noopener">DISCA</a></p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--negro);
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding: clamp(2.5rem, 7vh, 4.5rem) var(--margen) clamp(6rem, 12vh, 7rem);
+  }
+
+  .base :global(.escudo-pie) {
+    width: 6.5rem;
+  }
+
+  .base a {
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+  }
+
+  .credito {
+    margin-left: auto;
+    padding-right: 5rem;
+    color: var(--suave);
+  }
+
+  @media (max-width: 760px) {
+    .base {
+      display: grid;
+    }
+    .credito {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Comunidad from '../components/Comunidad.astro';
+import Entrada from '../components/Entrada.astro';
+import Fierrero from '../components/Fierrero.astro';
+import Historia from '../components/Historia.astro';
+import Horas from '../components/Horas.astro';
+import Leyendas from '../components/Leyendas.astro';
+import Noticias from '../components/Noticias.astro';
+import Pie from '../components/Pie.astro';
+import Pila from '../components/Pila.astro';
+import Precios from '../components/Precios.astro';
+import Sala from '../components/Sala.astro';
+import Team from '../components/Team.astro';
+import Viga from '../components/Viga.astro';
+import Visita from '../components/Visita.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { DISCOS } from '../data/historia';
+---
+
+<Base
+  titulo="Aldo's Gym, el gimnasio de los fierreros de San Miguel desde 1994"
+  descripcion={`Gimnasio abierto las 24 horas en Av. Rafael Escardó 374, San Miguel, Lima. Máquinas importadas, entrenador en sala a toda hora y ${DISCOS} años formando fierreros.`}
+>
+  <Cabecera />
+  <main id="contenido">
+    <Entrada />
+    <Viga frase="En Aldos Gym, el esfuerzo se convierte en disciplina" />
+    <Fierrero />
+    <Horas />
+    <Pila />
+    <Sala />
+    <Historia />
+    <Leyendas />
+    <Team />
+    <Comunidad />
+    <Noticias />
+    <Precios />
+    <Visita />
+  </main>
+  <Pie />
+  <WhatsApp />
+</Base>
+
+<script>
+  import '../scripts/reloj.ts';
+  import '../scripts/pagina.ts';
+</script>

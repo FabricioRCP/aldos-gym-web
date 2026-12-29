@@ -1,0 +1,354 @@
+---
+// Línea de tiempo: cada año es un disco. Al terminar, la barra cargada se dobla y se convierte en el escudo del gimnasio.
+import { Picture } from 'astro:assets';
+import { ATLETA, DISCOS as DISCOS_DEL_LOGO, ESCUDO, LETRAS, ROJO, VISTA } from '../data/escudo';
+import { foto } from '../data/fotos';
+import { DISCOS, HITOS, PRIMER_ANIO } from '../data/historia';
+import Reloj from './Reloj.astro';
+
+const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
+---
+
+<section class="historia" id="historia">
+  <div class="titulo">
+    <h2>{DISCOS} años, disco por disco</h2>
+    <p>Cada disco es un año. <span class="pista">Sigue bajando y carga la barra.</span></p>
+  </div>
+
+  <div class="recorrido" data-historia data-primero={PRIMER_ANIO} style={`--hitos:${HITOS.length}`}>
+    <div class="escena">
+      <svg viewBox={VISTA} class="barra" data-barra aria-hidden="true">
+        <path data-pieza="escudo" d={ESCUDO} fill="#000" stroke="#fff" stroke-width="10" stroke-linejoin="round" pathLength="1"></path>
+        <path data-pieza="rojo" d={ROJO} fill="#d9190f"></path>
+        <path data-pieza="letras" d={LETRAS}></path>
+        <path data-pieza="barra" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
+        <path data-pieza="atleta" d={ATLETA} fill="#fff"></path>
+        <g data-pieza="pila">
+          {
+            /* Los discos de adentro van al final para quedar por delante, como en el dibujo del logo. */
+            Array.from({ length: DISCOS }, (_, i) => DISCOS - 1 - i).map((i) => (
+              <ellipse data-disco={i} class:list={{ marcado: marcados.has(i) }} rx="5.4" ry="27.5" />
+            ))
+          }
+        </g>
+        <path data-pieza="discos" d={DISCOS_DEL_LOGO} fill="#fff"></path>
+      </svg>
+
+      <div class="tablero"><Reloj digitos={String(PRIMER_ANIO)} manual /></div>
+
+      <ol>
+        {
+          HITOS.map((hito) => (
+            <li
+              data-hito
+              data-discos={hito.anio ? hito.anio - PRIMER_ANIO : 0}
+              data-tablero={hito.tablero ?? hito.anio}
+              class:list={{ 'sin-foto': !hito.foto }}
+            >
+              <div class="relato">
+                {hito.anio && <time datetime={String(hito.anio)}>{hito.anio}</time>}
+                <h3>{hito.titulo}</h3>
+                <p>{hito.texto}</p>
+                {hito.enlace && (
+                  <a class="enlace" href={hito.enlace.url} target="_blank" rel="noopener">
+                    {hito.enlace.texto}
+                  </a>
+                )}
+              </div>
+              {hito.foto && (
+                <figure>
+                  {hito.clip ? (
+                    <video
+                      data-clip
+                      src={`/clips/${hito.clip}.mp4`}
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      aria-label={hito.alt}
+                    />
+                  ) : (
+                    <Picture
+                      src={foto(hito.foto)}
+                      widths={[480, 900, 1400]}
+                      sizes="(max-aspect-ratio: 4/5) 88vw, 46vw"
+                      formats={['avif', 'webp']}
+                      alt={hito.alt ?? ''}
+                    />
+                  )}
+                  <figcaption>{hito.pie}</figcaption>
+                </figure>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="cierre viga-letra" data-cierre>
+        <span>Juntos{' '}<br />hasta la</span> <span>última{' '}<br />repetición</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/historia.ts';
+</script>
+
+<style>
+  .historia {
+    background: var(--negro);
+  }
+
+  .titulo {
+    display: grid;
+    gap: 1.4rem;
+    padding: clamp(5rem, 14vh, 10rem) var(--margen) 0;
+  }
+
+  .titulo p {
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  }
+
+  .recorrido {
+    height: calc(var(--hitos) * 80vh + 190vh);
+  }
+
+  .escena {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .barra {
+    --lado: min(92vw, 132vh);
+    position: absolute;
+    top: calc(var(--cabecera) + 1vh);
+    left: calc(50% - var(--lado) / 2);
+    width: var(--lado);
+    overflow: visible;
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+
+  ellipse {
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 1.3;
+  }
+
+  .marcado {
+    fill: var(--amarillo);
+  }
+
+  .tablero {
+    position: absolute;
+    left: var(--margen);
+    top: 40vh;
+  }
+
+  .tablero :global(.reloj) {
+    --alto: clamp(4rem, 15vh, 10rem);
+  }
+
+  /* Aquí marca años, no horas. */
+  .tablero :global(.puntos) {
+    display: none;
+  }
+
+  li {
+    position: absolute;
+    inset: 40vh var(--margen) 4vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    column-gap: 5vw;
+    visibility: hidden;
+  }
+
+  li time {
+    display: none;
+  }
+
+  .relato {
+    align-self: start;
+    padding-top: calc(clamp(4rem, 15vh, 10rem) * 1.44 + 3.4vh);
+    opacity: var(--ver, 1);
+    transform: translateY(calc((1 - var(--ver, 1)) * 2.4rem));
+  }
+
+  h3 {
+    font-size: clamp(2.2rem, min(4.4vw, 8vh), 5rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .relato p {
+    max-width: 46ch;
+    margin-top: 0.8rem;
+    font-size: clamp(1.05rem, min(1.45vw, 2.7vh), 1.4rem);
+  }
+
+  .relato .enlace {
+    display: inline-block;
+    margin-top: 0.9rem;
+  }
+
+  figure {
+    position: relative;
+    height: 56vh;
+    clip-path: inset(0 0 calc((1 - var(--ver, 1)) * 100%) 0);
+  }
+
+  figure :global(picture),
+  figure :global(img),
+  figure video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figure :global(img),
+  figure video {
+    scale: calc(1.16 - var(--ver, 1) * 0.12);
+  }
+
+  figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.4rem 0.8rem;
+    background: #000;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .sin-foto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sin-foto h3 {
+    max-width: 16ch;
+    font-size: clamp(2.8rem, min(8vw, 13vh), 9rem);
+    line-height: 0.86;
+  }
+
+  .sin-foto p {
+    max-width: 62ch;
+  }
+
+  .cierre {
+    position: absolute;
+    /* Deja libre la esquina del botón de WhatsApp. */
+    inset: auto var(--margen) 7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    font-size: clamp(2.6rem, 6.4vw, 7rem);
+    color: #fff;
+    opacity: var(--ver, 1);
+    pointer-events: none;
+  }
+
+  .cierre span:last-child {
+    text-align: right;
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .recorrido {
+      height: calc(var(--hitos) * 75vh + 170vh);
+    }
+    .barra {
+      --lado: 94vw;
+    }
+    .tablero {
+      top: 25vh;
+    }
+    .tablero :global(.reloj) {
+      --alto: 9vh;
+    }
+    li {
+      inset: 25vh var(--margen) 3vh;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      row-gap: 2.2vh;
+    }
+    .relato {
+      padding-top: calc(9vh * 1.44 + 2.4vh);
+    }
+    h3 {
+      font-size: min(11vw, 5.6vh);
+    }
+    .sin-foto h3 {
+      font-size: min(18vw, 10vh);
+    }
+    .relato p {
+      margin-top: 0.5rem;
+      font-size: clamp(0.98rem, 2.1vh, 1.2rem);
+      line-height: 1.42;
+    }
+    figure {
+      height: 27vh;
+    }
+    .cierre {
+      display: block;
+      bottom: 9vh;
+      font-size: 12.4vw;
+      text-align: center;
+    }
+    .cierre br {
+      display: none;
+    }
+    .cierre span {
+      display: block;
+    }
+    .cierre span:last-child {
+      text-align: center;
+    }
+  }
+
+  /* Sin movimiento la historia se lee como una lista normal y el escudo aparece ya armado. */
+  @media (prefers-reduced-motion: reduce) {
+    .recorrido {
+      height: auto;
+    }
+    .escena {
+      position: static;
+      height: auto;
+      overflow: visible;
+      padding: 3rem var(--margen) 5rem;
+    }
+    .barra {
+      position: static;
+      display: block;
+      width: min(70vw, 26rem);
+      margin: 0 auto 3rem;
+    }
+    .barra [data-pieza='pila'],
+    .pista,
+    .tablero {
+      display: none;
+    }
+    li {
+      position: static;
+      visibility: visible;
+      padding-block: 2.5rem;
+      border-top: 2px solid #ffffff30;
+    }
+    li time {
+      display: block;
+      font: 900 var(--subtitular) / 1 var(--letra-viga);
+      color: var(--amarillo);
+    }
+    .relato {
+      padding-top: 0;
+    }
+    .cierre {
+      position: static;
+      padding-top: 3rem;
+    }
+  }
+</style>

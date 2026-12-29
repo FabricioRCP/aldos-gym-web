@@ -1,0 +1,154 @@
+/* Colores tomados de la sala: vigas negras, tubos de luz, máquinas amarillas, escudo rojo y reloj LED. */
+:root {
+  --negro: #000;
+  --luz: #ecebf6;
+  --amarillo: #f5b800;
+  --rojo: #d9190f;
+  --led: #ff2d1c;
+  --suave: #b9b7c9;
+
+  --margen: clamp(1.1rem, 4vw, 4.5rem);
+  --cabecera: 4rem;
+  --titular: clamp(3.2rem, 9.2vw, 9.5rem);
+  --subtitular: clamp(2rem, 4vw, 3.6rem);
+  --empuje: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--negro);
+  color: var(--luz);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--cabecera);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.55 var(--letra-texto);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+video,
+svg,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+.viga-letra {
+  font-family: var(--letra-viga);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--titular);
+}
+
+h3 {
+  font: 900 var(--subtitular) / 0.95 var(--letra-viga);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--rojo);
+  color: #fff;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  font: 700 1.0625rem/1.1 var(--letra-texto);
+  text-decoration: none;
+  color: var(--negro);
+  background: var(--amarillo);
+  border: 0;
+  cursor: pointer;
+  transition: translate 0.25s var(--empuje), box-shadow 0.25s var(--empuje);
+  box-shadow: 0 5px 0 #9c7500;
+}
+
+.boton:hover {
+  translate: 0 2px;
+  box-shadow: 0 3px 0 #9c7500;
+}
+
+.boton:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 #9c7500;
+}
+
+.enlace {
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+
+.oculto-visual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

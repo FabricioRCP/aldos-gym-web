@@ -1,0 +1,285 @@
+---
+// Pila de pesas de una polea: se elige una placa y sube junto con todas las de arriba, como en la máquina real.
+import { Picture } from 'astro:assets';
+import { foto } from '../data/fotos';
+import { SERVICIOS } from '../data/gimnasio';
+---
+
+<section class="maquina" id="maquinas">
+  <Picture
+    src={foto('pila-pesas')}
+    widths={[700, 1400]}
+    sizes="60vw"
+    formats={['avif', 'webp']}
+    alt=""
+  />
+  <div class="intro">
+    <h2>Mueve el pin</h2>
+    <p>Los fierros los ves en cada foto. En estas placas está lo demás que encuentras en el gimnasio.</p>
+  </div>
+
+  <fieldset>
+    <legend class="oculto-visual">Qué hay en el gimnasio</legend>
+    <div class="cable" aria-hidden="true"></div>
+    {
+      SERVICIOS.map(({ titulo, texto }, i) => (
+        <div class="placa">
+          <label>
+            <input type="radio" name="placa" value={i} checked={i === 2} aria-describedby={`placa-${i}`} />
+            <span class="kilos">{(i + 1) * 10}</span>
+            <span class="nombre">{titulo}</span>
+            <span class="pin" aria-hidden="true" />
+          </label>
+          <p id={`placa-${i}`}>{texto}</p>
+        </div>
+      ))
+    }
+  </fieldset>
+</section>
+
+<style>
+  .maquina {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 6vw, 7rem);
+    padding: clamp(5rem, 14vh, 9rem) var(--margen);
+    background: var(--amarillo);
+    color: #000;
+    overflow: clip;
+  }
+
+  /* Una máquina real del gimnasio, impresa sobre el amarillo. */
+  .maquina > :global(picture) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 46%;
+    height: 52%;
+    mix-blend-mode: multiply;
+    filter: grayscale(1) contrast(1.5) brightness(1.25);
+    mask: linear-gradient(#0000 18%, #000 66%), linear-gradient(90deg, #000 60%, #0000);
+    mask-composite: intersect;
+  }
+
+  .maquina > :global(picture img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 60%;
+  }
+
+  .intro {
+    position: relative;
+  }
+
+  h2 {
+    font-size: clamp(5rem, 13vw, 14rem);
+    line-height: 0.8;
+  }
+
+  .intro p {
+    max-width: 30ch;
+    margin-top: 1.6rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    font-weight: 500;
+  }
+
+  fieldset {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 5.5rem 0 0;
+    border: 0;
+  }
+
+  /* Guías de acero por donde corren las placas. */
+  fieldset::before {
+    content: '';
+    position: absolute;
+    inset: calc(clamp(5rem, 14vh, 9rem) * -1) 12%;
+    border: solid #fff;
+    border-width: 0 14px;
+    filter: drop-shadow(3px 0 0 #a87e00) drop-shadow(-1px 0 0 #a87e00);
+  }
+
+  .cable {
+    position: absolute;
+    left: 50%;
+    top: -12rem;
+    width: 5px;
+    height: 17.5rem;
+    background: #000;
+    transition: height 0.7s var(--subida);
+  }
+
+  fieldset {
+    --alza: 3.4rem;
+    --subida: linear(0, 0.012 2%, 0.05 4.4%, 0.41 14.6%, 0.63 21%, 0.83 27.6%, 0.98 34.7%, 1.04 39%, 1.07 44%, 1.08 49%, 1.07 54%, 1.01 69%, 0.995 78%, 1);
+  }
+
+  .placa {
+    position: relative;
+    transition: translate 0.7s var(--subida);
+  }
+
+  /* Suben la placa elegida y todas las que tiene encima. */
+  .placa:has(input:checked),
+  .placa:has(~ .placa input:checked) {
+    translate: 0 calc(var(--alza) * -1);
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.6rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    min-height: 4.1rem;
+    margin-bottom: 4px;
+    padding-inline: 1.4rem 1.2rem;
+    background: linear-gradient(#34333b, #131217 14% 82%, #000);
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  label:hover {
+    background: linear-gradient(#4a4954, #22212a 14% 82%, #000);
+  }
+
+  label:has(:focus-visible) {
+    outline: 4px solid #fff;
+    outline-offset: 3px;
+    z-index: 2;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .kilos,
+  .nombre {
+    font: 900 2.2rem / 1 var(--letra-viga);
+  }
+
+  .kilos {
+    font-variant-numeric: tabular-nums;
+    color: #a3a1b0;
+  }
+
+  .placa :checked ~ .kilos {
+    color: var(--amarillo);
+  }
+
+  /* Agujero de la placa y pin que entra por la derecha. */
+  .pin {
+    position: relative;
+    justify-self: end;
+    width: 1.3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: inset 0 2px 3px #000, 0 0 0 2px #4b4a55;
+  }
+
+  .pin::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    top: 50%;
+    width: 5.6rem;
+    height: 0.8rem;
+    translate: 9rem -50%;
+    opacity: 0;
+    background: linear-gradient(90deg, #dedde6 0 48%, var(--rojo) 48%);
+    border-radius: 3px 9px 9px 3px;
+    box-shadow: 0 3px 5px #0006;
+    transition: translate 0.35s var(--empuje), opacity 0.15s;
+  }
+
+  :checked ~ .pin::after {
+    translate: 0 -50%;
+    opacity: 1;
+  }
+
+  .placa p {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    align-items: center;
+    height: var(--alza);
+    padding-inline: 1.4rem;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    background: var(--amarillo);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s 0.2s;
+  }
+
+  .placa:has(input:checked) p {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Base de caucho donde descansan las placas. */
+  fieldset::after {
+    content: '';
+    position: absolute;
+    inset: auto -4% -1.8rem;
+    height: 1.4rem;
+    background: #000;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .maquina {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .maquina > :global(picture) {
+      display: none;
+    }
+    fieldset {
+      grid-column: 1;
+      grid-row: 2;
+      --alza: 5.4rem;
+      margin-top: 2.5rem;
+      padding-top: 8.5rem;
+    }
+    h2 {
+      font-size: 27vw;
+    }
+    label {
+      grid-template-columns: 3rem minmax(0, 1fr) 2rem;
+      padding-inline: 1rem 0.9rem;
+      min-height: 3.6rem;
+    }
+    .kilos,
+    .nombre {
+      font-size: 1.8rem;
+    }
+    .pin::after {
+      width: 3rem;
+    }
+    .placa p {
+      padding-inline: 0.2rem;
+      font-size: 1rem;
+    }
+    fieldset::before {
+      inset-block: 0 -2rem;
+    }
+    .cable {
+      top: 0;
+      height: 6rem;
+    }
+  }
+</style>
