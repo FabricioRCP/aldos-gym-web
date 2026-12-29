@@ -12,6 +12,16 @@ assert.equal(estadoDelGimnasio(lima('2026-12-26T00:00:00')), 'abierto');
 assert.equal(estadoDelGimnasio(lima('2026-12-31T20:00:00')), 'especial');
 assert.equal(estadoDelGimnasio(lima('2027-01-01T12:00:00')), 'cerrado');
 
+// Sábado de madrugada abre; el domingo solo de 8 a. m. a 8 p. m.; el lunes vuelve a las 24 horas.
+assert.equal(estadoDelGimnasio(lima('2027-01-09T23:59:59')), 'abierto');
+assert.equal(estadoDelGimnasio(lima('2027-01-10T00:00:00')), 'domingo-antes');
+assert.equal(estadoDelGimnasio(lima('2027-01-10T08:00:00')), 'domingo');
+assert.equal(estadoDelGimnasio(lima('2027-01-10T19:59:59')), 'domingo');
+assert.equal(estadoDelGimnasio(lima('2027-01-10T20:00:00')), 'domingo-despues');
+assert.equal(estadoDelGimnasio(lima('2027-01-11T00:00:00')), 'abierto');
+// Un feriado que cae domingo manda sobre el horario del domingo.
+assert.equal(estadoDelGimnasio(lima('2033-12-25T10:00:00')), 'cerrado');
+
 // En Madrid ya es 25 de diciembre, pero en Lima sigue siendo 24.
 assert.equal(estadoDelGimnasio(new Date('2026-12-25T01:00:00+01:00')), 'especial');
 

@@ -15,8 +15,11 @@ const actualizar = () => {
 };
 
 const AVISOS = {
+  domingo: ['está abierto', 'Hoy domingo atendemos de 8 a. m. a 8 p. m. De lunes a sábado, las 24 horas.'],
+  'domingo-antes': ['abre a las 8', 'Los domingos atendemos de 8 a. m. a 8 p. m. De lunes a sábado, las 24 horas.'],
+  'domingo-despues': ['vuelve mañana', 'Los domingos atendemos hasta las 8 p. m. De lunes a sábado, las 24 horas.'],
   especial: ['tiene horario especial', 'Hoy atendemos en horario de fiestas. Confirma por WhatsApp hasta qué hora hay sala.'],
-  cerrado: ['vuelve mañana', 'Hoy descansamos: solo cerramos en Navidad y Año Nuevo. Mañana, abierto las 24 horas.'],
+  cerrado: ['vuelve mañana', 'Hoy descansamos: solo cerramos en Navidad y Año Nuevo. Mañana volvemos.'],
 } as const;
 
 const ahora = new Date();

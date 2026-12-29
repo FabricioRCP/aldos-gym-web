@@ -1,4 +1,4 @@
-// Datos del negocio en un solo lugar. Las fuentes y lo que falta confirmar están en el README.
+// Datos del negocio en un solo lugar. Las fuentes están en el README.
 
 export const GIMNASIO = {
   nombre: "Aldo's Gym",
@@ -36,7 +36,7 @@ export const PLANES = [
 export const SERVICIOS = [
   {
     titulo: 'Entrenador a toda hora',
-    texto: 'Hay entrenador en sala las 24 horas, sin costo adicional. No te va a vender nada: te enseña, te corrige y te aconseja.',
+    texto: 'Hay entrenador en sala a cualquier hora que vengas, sin costo adicional. No te va a vender nada: te enseña, te corrige y te aconseja.',
   },
   {
     titulo: 'Entrenador personal',

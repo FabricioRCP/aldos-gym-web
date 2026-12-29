@@ -1,5 +1,5 @@
 ---
-// Control para recorrer el día completo: cualquier hora que se elija, el gimnasio está abierto.
+// Control para recorrer un día de lunes a sábado: cualquier hora que se elija, el gimnasio está abierto.
 import Reloj from './Reloj.astro';
 
 const FRANJAS = [
@@ -17,13 +17,13 @@ const FRANJAS = [
 
     <div class="control">
       <Reloj digitos="0400" manual />
-      <label for="hora">¿A qué hora puedes venir? Mueve el disco.</label>
+      <label for="hora">De lunes a sábado, ¿a qué hora puedes venir? Mueve el disco.</label>
       <input id="hora" type="range" min="0" max="1425" step="15" value="240" aria-valuetext="4:00 a. m., abierto" />
       <div class="marcas" aria-hidden="true"><span>12 a. m.</span><span>6 a. m.</span><span>12 p. m.</span><span>6 p. m.</span><span>12 a. m.</span></div>
       <p class="respuesta"><strong>Abierto.</strong> <span data-mensaje>{FRANJAS[0].texto}</span></p>
     </div>
 
-    <p class="nota">Solo cerramos en Navidad y Año Nuevo.</p>
+    <p class="nota">Domingos, de 8 a. m. a 8 p. m. Solo cerramos en Navidad y Año Nuevo.</p>
   </div>
 
   <div class="videos" aria-hidden="true">

@@ -54,7 +54,7 @@ export const HITOS: Hito[] = [
     anio: 2013,
     titulo: 'Abrir de madrugada',
     texto:
-      'Se anuncia como el primer gimnasio del Perú con horario de 24 horas. Un vecino se queja y toca parar. Años después el horario vuelve, esta vez para quedarse.',
+      'Se anuncia como el primer gimnasio del Perú con horario de 24 horas. Un vecino se queja y toca parar. Años después las madrugadas vuelven.',
     foto: 'fachada-2014',
     alt: "Fachada del local de Escardó 374 con el letrero de Aldo's Gym",
     pie: 'La fachada en octubre de 2014',
@@ -97,7 +97,7 @@ export const HITOS: Hito[] = [
   {
     anio: 2026,
     titulo: 'El reloj sigue corriendo',
-    texto: 'Llegan mancuernas Hammer Strength nuevas. La sala abre las 24 horas y el escudo es el mismo de siempre.',
+    texto: 'Llegan mancuernas Hammer Strength nuevas. La sala sigue despierta de madrugada y el escudo es el mismo de siempre.',
     foto: 'reloj-2026',
     alt: 'Reloj LED de la sala marcando las 4:02 de la madrugada del 16 de diciembre de 2026',
     pie: '16 de diciembre de 2026, 4:02 a. m.',

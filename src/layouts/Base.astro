@@ -2,6 +2,7 @@
 import '../styles/base.css';
 import { Font } from 'astro:assets';
 import { GIMNASIO } from '../data/gimnasio';
+import { DOMINGO } from '../scripts/horario';
 
 interface Props {
   titulo: string;
@@ -11,7 +12,8 @@ const { titulo, descripcion } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const imagen = new URL('/compartir.jpg', Astro.site).href;
 
-const DIAS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const LUNES_A_SABADO = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const enPunto = (hora: number) => `${String(hora).padStart(2, '0')}:00`;
 const ficha = {
   '@context': 'https://schema.org',
   '@type': 'ExerciseGym',
@@ -32,7 +34,10 @@ const ficha = {
     addressCountry: 'PE',
   },
   geo: { '@type': 'GeoCoordinates', latitude: GIMNASIO.lat, longitude: GIMNASIO.lon },
-  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: DIAS, opens: '00:00', closes: '23:59' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: LUNES_A_SABADO, opens: '00:00', closes: '23:59' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: enPunto(DOMINGO.abre), closes: enPunto(DOMINGO.cierra) },
+  ],
   sameAs: [GIMNASIO.facebook],
 };
 ---
