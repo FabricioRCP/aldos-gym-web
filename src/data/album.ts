@@ -22,7 +22,7 @@ export const ALBUM: FotoAlbum[] = [
   { foto: 'album/2015-palabras', epoca: '2015', pie: 'Unas palabras en el aniversario 21.' },
   { foto: 'album/2015-amigos', epoca: '2015', pie: 'También se vino a jugar en el aniversario 21.' },
   { foto: 'album/2016-dia-del-padre', epoca: '2016', pie: 'Día del Padre en la sala.' },
-  { foto: 'coleman-charla', epoca: '2017', pie: 'Ronnie Coleman habla y no queda una silla libre.' },
+  { foto: 'coleman-charla', epoca: '2017', pie: 'La charla de Ronnie Coleman, entre las máquinas.' },
   { foto: 'album/2018-torta', epoca: '2018', pie: 'La torta de los 24 años.' },
   { foto: 'album/2021-cuadriceps', epoca: '2021', pie: 'Día de pierna, con testigos.' },
   { foto: 'album/2022-noche-fierrera', epoca: '2022', pie: 'Noche Fierrera.' },
