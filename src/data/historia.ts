@@ -13,6 +13,8 @@ export interface Hito {
   pie?: string;
   /** Punto de la foto que nunca se recorta, como object-position. */
   encuadre?: string;
+  /** Segunda imagen. Va con las verticales: solas en un cuadro ancho perderían dos tercios. */
+  par?: { foto: string; alt: string; encuadre?: string };
   /** Material del gimnasio que amplía el hito. */
   enlace?: { texto: string; url: string };
 }
@@ -93,6 +95,12 @@ export const HITOS: Hito[] = [
       'En junio, el seis veces Mr. Olympia corrige a los alumnos máquina por máquina. Es el ídolo de Aldo desde que empezó. Ya había enseñado aquí en 2022.',
     clip: 'dorian',
     foto: 'dorian-ensena',
+    encuadre: '50% 38%',
+    par: {
+      foto: 'dorian-jalon',
+      alt: 'Dorian Yates vigilando de cerca a un alumno que jala la barra, bajo la viga «El éxito requiere sacrificio»',
+      encuadre: '50% 12%',
+    },
     alt: 'Dorian Yates corrigiendo un ejercicio en la sala, rodeado de alumnos',
     pie: 'Junio de 2025',
   },
@@ -102,6 +110,7 @@ export const HITOS: Hito[] = [
     texto: 'Llegan mancuernas Hammer Strength nuevas. De madrugada aquí nunca estás solo, y el escudo es el mismo de siempre.',
     foto: 'reloj-2026',
     encuadre: '50% 14%',
+    par: { foto: 'noticias/mancuernas', alt: 'Mancuernas Hammer Strength en el piso de la sala', encuadre: '50% 80%' },
     alt: 'Reloj LED de la sala marcando las 4:02 de la madrugada del 16 de diciembre de 2026',
     pie: '16 de diciembre de 2026, 4:02 a. m.',
   },

@@ -43,7 +43,7 @@ const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
               data-hito
               data-discos={hito.anio ? hito.anio - PRIMER_ANIO : 0}
               data-tablero={hito.tablero ?? hito.anio}
-              class:list={{ 'sin-foto': !hito.foto, archivo: hito.foto && foto(hito.foto).width < 900 }}
+              class:list={{ 'sin-foto': !hito.foto, archivo: hito.foto && !hito.par && foto(hito.foto).width < 900 }}
               style={hito.encuadre && `--encuadre:${hito.encuadre}`}
             >
               <div class="relato">
@@ -57,7 +57,10 @@ const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
                 )}
               </div>
               {hito.foto && (
-                <figure style={`--forma:${foto(hito.foto).width / foto(hito.foto).height}`}>
+                <figure
+                  class:list={{ par: hito.par }}
+                  style={`--ancho:${foto(hito.foto).width}; --alto:${foto(hito.foto).height}`}
+                >
                   {hito.clip ? (
                     <video
                       data-clip
@@ -75,6 +78,16 @@ const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
                       sizes="(max-aspect-ratio: 4/5) 88vw, 46vw"
                       formats={['avif', 'webp']}
                       alt={hito.alt ?? ''}
+                    />
+                  )}
+                  {hito.par && (
+                    <Picture
+                      src={foto(hito.par.foto)}
+                      widths={[480, 720]}
+                      sizes="(max-aspect-ratio: 4/5) 44vw, 23vw"
+                      formats={['avif', 'webp']}
+                      alt={hito.par.alt}
+                      style={`--encuadre:${hito.par.encuadre}`}
                     />
                   )}
                   <figcaption>{hito.pie}</figcaption>
@@ -218,6 +231,19 @@ const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
     scale: calc(1.16 - var(--ver, 1) * 0.12);
   }
 
+  .par {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .par :global(picture),
+  .par video {
+    position: relative;
+    overflow: hidden;
+    scale: none;
+  }
+
   figcaption {
     position: absolute;
     left: 0;
@@ -237,8 +263,9 @@ const marcados = new Set(HITOS.map((h) => (h.anio ?? 0) - PRIMER_ANIO - 1));
 
     /* Las fotos de archivo son chicas: se muestran enteras, porque recortarlas obliga a ampliarlas y se ven borrosas. */
     .archivo figure {
+      width: min(100%, var(--ancho) * 1.6px, 56vh * var(--ancho) / var(--alto));
       height: auto;
-      aspect-ratio: var(--forma);
+      aspect-ratio: var(--ancho) / var(--alto);
       align-self: start;
     }
 

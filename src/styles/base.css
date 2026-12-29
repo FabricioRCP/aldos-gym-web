@@ -8,7 +8,8 @@
   --suave: #b9b7c9;
   --whatsapp: #25d366;
 
-  --margen: clamp(1.1rem, 4vw, 4.5rem);
+  /* En pantallas muy anchas el contenido se queda en 132rem y el resto es margen. */
+  --margen: max(clamp(1.1rem, 4vw, 4.5rem), (100vw - 132rem) / 2);
   --cabecera: 4rem;
   --titular: clamp(2.9rem, 6vw, 6.4rem);
   --subtitular: clamp(1.8rem, 3vw, 2.8rem);
@@ -22,6 +23,8 @@
 }
 
 html {
+  /* Pasados los 1920 × 1080 todo crece junto, limitado por el alto para que cada escena siga entrando. */
+  font-size: max(100%, min(0.8333vw, 1.4815vh));
   background: var(--negro);
   color: var(--luz);
   scroll-behavior: smooth;
