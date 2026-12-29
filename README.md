@@ -10,6 +10,12 @@ Es una propuesta de [DISCA](https://disca-web.vercel.app) para el gimnasio, toda
 
 ## La página por dentro
 
+### Una pared de fotos
+
+Mientras la frase del fundador se enciende, pasan al lado 26 fotos del gimnasio, desde el primer local hasta hoy. Al tocar una se abre el álbum en grande, con su año.
+
+![Collage de fotos junto a la frase del fundador y el álbum abierto](docs/capturas/album.webp)
+
 ### 32 años, disco por disco
 
 Cada año del gimnasio es un disco. Al final, la barra cargada se dobla y se convierte en el escudo.
@@ -81,6 +87,7 @@ No necesita variables de entorno. La primera compilación tarda unos minutos por
 | Dirección, teléfonos, WhatsApp, precios, servicios, marcas | `src/data/gimnasio.ts` |
 | Noticias (agregar al inicio de la lista) | `src/data/noticias.ts` y `src/assets/fotos/noticias/` |
 | Línea de tiempo | `src/data/historia.ts` |
+| Álbum de fotos (collage y galería) | `src/data/album.ts` y `src/assets/fotos/album/` |
 | Team y reseñas | `src/data/gente.ts` |
 | Muro de atletas | `src/data/muro.ts` |
 | Horario del domingo, días de cierre y fin de la preventa | `src/scripts/horario.ts` (y su prueba, `horario.check.ts`) |

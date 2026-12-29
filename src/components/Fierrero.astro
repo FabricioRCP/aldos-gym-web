@@ -1,5 +1,6 @@
 ---
-// La cita del fundador se enciende palabra por palabra al bajar. El polvo de magnesia sigue al cursor.
+// La cita del fundador se enciende palabra por palabra al bajar, junto a la pared de fotos. El polvo de magnesia sigue al cursor.
+import Album from './Album.astro';
 import { GIMNASIO } from '../data/gimnasio';
 
 const CITA =
@@ -11,18 +12,21 @@ const palabras = CITA.split(' ');
   <div class="tubos" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas aria-hidden="true"></canvas>
   <h2>¿Qué es un fierrero?</h2>
-  <blockquote>
-    <p>
-      {
-        palabras.map((palabra, i) => (
-          <>
-            <span style={`--i:${(i / palabras.length).toFixed(3)}`}>{palabra}</span>{' '}
-          </>
-        ))
-      }
-    </p>
-    <footer>{GIMNASIO.fundador}, fundador de {GIMNASIO.nombre}</footer>
-  </blockquote>
+  <div class="cuerpo">
+    <Album />
+    <blockquote>
+      <p>
+        {
+          palabras.map((palabra, i) => (
+            <>
+              <span style={`--i:${(i / palabras.length).toFixed(3)}`}>{palabra}</span>{' '}
+            </>
+          ))
+        }
+      </p>
+      <footer>{GIMNASIO.fundador}, fundador de {GIMNASIO.nombre}</footer>
+    </blockquote>
+  </div>
 </section>
 
 <script>
@@ -33,7 +37,7 @@ const palabras = CITA.split(' ');
   .fierrero {
     position: relative;
     overflow: clip;
-    padding: clamp(9rem, 26vh, 16rem) var(--margen) clamp(7rem, 20vh, 13rem);
+    padding: clamp(9rem, 26vh, 16rem) var(--margen) clamp(5rem, 12vh, 9rem);
     background: var(--negro);
   }
 
@@ -99,7 +103,7 @@ const palabras = CITA.split(' ');
   }
 
   h2,
-  blockquote {
+  .cuerpo {
     position: relative;
   }
 
@@ -108,9 +112,26 @@ const palabras = CITA.split(' ');
     line-height: 0.89;
   }
 
+  .cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: center;
+    margin-top: clamp(2.5rem, 7vh, 5rem);
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    blockquote {
+      order: -1;
+    }
+  }
+
   blockquote {
-    margin: clamp(2.5rem, 7vh, 5rem) 0 0 auto;
-    width: min(100%, 62rem);
+    margin: 0;
     view-timeline: --cita;
   }
 
